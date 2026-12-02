@@ -122,3 +122,48 @@ bankAccount.withdraw(2000);
 console.log(bankAccount.getBalance()); // 1200
 
 console.log(bankAccount.getBalance()); // 1200
+
+// Quiz 4
+class Product {
+  #price;
+
+  constructor(name, price) {
+    this.name = name;
+    this.#price = price;
+  }
+
+  getPrice() {
+    return this.#price;
+  }
+
+  setPrice(newPrice) {
+    if (newPrice > 0) {
+      return (this.#price = newPrice);
+    }
+  }
+
+  applyDiscount(percent) {
+    if (percent >= 1 && percent <= 50) {
+      const discount = (this.#price * percent) / 100;
+      this.#price -= discount;
+    } else {
+      return "Invalid Discount";
+    }
+  }
+}
+
+const product = new Product("Laptop", 1000);
+
+console.log(product.getPrice()); // 1000
+
+product.setPrice(1200);
+console.log(product.getPrice()); // 1200
+
+product.setPrice(-500);
+console.log(product.getPrice()); // 1200
+
+product.applyDiscount(20);
+console.log(product.getPrice()); // 960
+
+product.applyDiscount(80);
+console.log(product.getPrice()); // 960
